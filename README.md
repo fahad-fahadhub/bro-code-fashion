@@ -106,3 +106,21 @@ Upload `website/` to Netlify Drop (app.netlify.com/drop), Cloudflare Pages, or a
 ## Fonts
 
 Space Grotesk, Space Mono and Cinzel are hosted in `assets/fonts/` (Latin subset, from the Fontsource npm packages). Each is licensed under the SIL Open Font License.
+
+### Search discovery (India-first)
+
+The shipped `website/` directory contains canonical and social metadata, an
+India-focused launch FAQ, and a sitemap for the home and policy pages. To
+refresh the search layer after editing the tracked storefront, run
+`python scripts/search_publish.py --root website`. Deploying the existing
+Pages workflow publishes these tracked files without changing infrastructure.
+
+The storefront is in launch-preview mode: the catalogue is not fetched, no
+product cards or order buttons are shown, and no product URLs are listed.
+No Supabase products or stock are deleted. When actual products are ready,
+restore the catalogue markup, remove the pause flag, validate the public
+catalogue connection and checkout, then add crawlable product pages and
+their sitemap URLs. Don't submit placeholder stock or prices to Google.
+
+Run `python -m unittest discover -s tests -p test_search_publish.py` before
+deployment. After deployment, verify the sitemap in Search Console and Bing.
