@@ -1,0 +1,5 @@
+
+.bcf-launch-art { position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 70% 30%, #522b17, #0a0605 72%); }
+.bcf-discovery { margin-block: 3rem; }
+.bcf-discovery a { text-decoration: underline; text-underline-offset: .2em; }
+.bcf-discovery summary { cursor: pointer; }

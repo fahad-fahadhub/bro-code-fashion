@@ -1,7 +1,8 @@
 (async function(){'use strict';
 var C=window.BCF,D=document,H=D.documentElement;
-var SB=window.supabase.createClient(C.supabaseUrl,C.supabasePublishableKey);
-try {
+var cataloguePaused=H.hasAttribute('data-catalogue-paused');
+var SB=cataloguePaused?null:window.supabase.createClient(C.supabaseUrl,C.supabasePublishableKey);
+if(cataloguePaused){C.products=[];C.prices={};} else try {
  var q=await SB.from('products').select('id,name,product_code,description,price_inr,status,product_variants(id,sku,size,color,price_override_inr,is_active,inventory(quantity)),product_images(storage_path,image_type,alt_text,display_order)').eq('status','active').order('created_at',{ascending:false});
  if(q.error)throw q.error;
  C.products=(q.data||[]).map(function(r){
